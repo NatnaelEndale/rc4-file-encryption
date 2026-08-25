@@ -1,0 +1,38 @@
+def rc4(data, key):
+
+    S = list(range(256))
+    j = 0
+
+    for i in range(256):
+        j = (j + S[i] + KEY[i % len(KEY)]) % 256
+        S[i], S[j] = S[j], S[i]
+
+    i = 0
+    j = 0
+
+    output = bytearray()
+
+    for byte in data:
+        i = (i + 1) % 256
+        j = (j + S[i]) % 256
+
+        S[i], S[j] = S[j], S[i]
+
+        k = S[(S[i] + S[j]) % 256]
+
+        output.append(byte ^ k)
+
+    return bytes(output)
+
+KEY = b"my-secret-key"
+
+with open("file.txt", "rb") as f:
+    plaintext = f.read()
+
+encrypted = rc4(plaintext, KEY)
+
+with open ("file.txt", "wb") as f:
+    f.write(encrypted)
+
+print("File encrypted succefully!")
+
