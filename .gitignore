@@ -1,0 +1,8 @@
+# Vim swap files
+*.swp
+*.swo
+*.swn
+
+# Python cache
+__pycache__/
+*.pyc
